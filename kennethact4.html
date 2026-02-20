@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorite Games</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e6f0ff, #ffffff);
+        margin: 0;
+        padding: 0;
+        color: #1f2f4f;
+    }
+
+    .page-table {
+        width: 90%;
+        margin: 30px auto;
+        border: 3px solid #1e4fd7;
+        background-color: #ffffff;
+        border-collapse: collapse;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .nav-table { width: 100%; border-collapse: collapse; }
+    .nav-table td {
+        padding: 15px;
+        font-size: 19px;
+        font-weight: bold;
+        text-align: center;
+        background-color: #2f66ff;
+        border-right: 1px solid #1e4fd7;
+    }
+    .nav-table td:last-child { border-right: none; }
+    .nav-table td a {
+        text-decoration: none;
+        color: #ffffff;
+        display: block;
+    }
+    .nav-table td:hover {
+        background-color: #4f7dff;
+    }
+
+    .main-content {
+        background-color: #eaf1ff;
+        padding: 30px;
+    }
+
+    .box {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        color: #1e4fd7;
+        margin-bottom: 15px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        line-height: 1.8;
+    }
+
+    .game-item {
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .game-item:hover {
+        background-color: #dbe6ff;
+    }
+
+    .game-item.active {
+        background-color: #2f66ff;
+        color: white;
+        font-weight: bold;
+    }
+
+    .desc {
+        display: none;
+        padding: 12px;
+        border-radius: 10px;
+        background-color: #dbe6ff;
+        animation: fadeIn 0.4s ease;
+        font-weight: bold;
+    }
+
+    footer {
+        background-color: #2f66ff;
+        text-align: center;
+        padding: 15px;
+        font-weight: bold;
+        color: white;
+    }
+
+    @media screen and (max-width:900px) {
+        .main-content table tr { display: block; }
+        .box { margin-bottom: 20px; }
+    }
+</style>
+</head>
+
+<body>
+
+<table class="page-table">
+
+<tr>
+<td colspan="2">
+<table class="nav-table">
+<tr>
+<td><a href="home.html">HOME</a></td>
+<td><a href="kennethact1.html">INFO</a></td>
+<td><a href="kennethact4.html">GAMES</a></td>
+<td><a href="kennethact2.html">HOBBY</a></td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" class="main-content">
+<table width="100%" cellspacing="20">
+<tr>
+
+<td width="50%" valign="top">
+<div class="box">
+<h2>🎮 Favorite Games</h2>
+<ul>
+<li class="game-item active" onclick="showGame('ml', this)">🔥 Mobile Legends</li>
+<li class="game-item" onclick="showGame('cod', this)">🔫 Call of Duty</li>
+<li class="game-item" onclick="showGame('minecraft', this)">🧱 Minecraft</li>
+<li class="game-item" onclick="showGame('roblox', this)">🎲 Roblox</li>
+<li class="game-item" onclick="showGame('valorant', this)">🎯 Valorant</li>
+<li class="game-item" onclick="showGame('genshin', this)">✨ Genshin Impact</li>
+</ul>
+</div>
+</td>
+
+<td width="50%" valign="top">
+<div class="box">
+<h2>📖 Game Description</h2>
+
+<div id="ml" class="desc" style="display:block;">
+<b>Mobile Legends</b> – A fast-paced MOBA game where teamwork and strategy matter.
+</div>
+
+<div id="cod" class="desc">
+<b>Call of Duty</b> – Action-packed shooting game with intense battles.
+</div>
+
+<div id="minecraft" class="desc">
+<b>Minecraft</b> – A creative sandbox game where you can build anything.
+</div>
+
+<div id="roblox" class="desc">
+<b>Roblox</b> – A platform with many different games made by players.
+</div>
+
+<div id="valorant" class="desc">
+<b>Valorant</b> – A tactical shooter that combines skills and precise aim.
+</div>
+
+<div id="genshin" class="desc">
+<b>Genshin Impact</b> – An open-world RPG with beautiful graphics and story.
+</div>
+
+</div>
+</td>
+
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan="2">
+<footer>
+© 2026 Kenneth Jamora | Portfolio
+</footer>
+</td>
+</tr>
+
+</table>
+
+<script>
+function showGame(id, element) {
+    let descs = document.querySelectorAll('.desc');
+    descs.forEach(d => d.style.display = "none");
+
+    document.getElementById(id).style.display = "block";
+
+    let games = document.querySelectorAll('.game-item');
+    games.forEach(g => g.classList.remove('active'));
+
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
